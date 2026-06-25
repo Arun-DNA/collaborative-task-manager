@@ -192,6 +192,21 @@ function AuthPage() {
                 {busy ? "Working..." : mode === "login" ? "Log in" : "Sign up"}
               </button>
             </form>
+            <div className="mt-5 rounded-md border border-slate-200 bg-white/70 p-4 text-sm dark:border-slate-700 dark:bg-slate-900/70">
+              <p className="mb-3 font-semibold text-slate-700 dark:text-slate-200">Demo accounts</p>
+              <div className="grid gap-2 text-slate-600 dark:text-slate-300 sm:grid-cols-2">
+                <div className="rounded bg-slate-100 p-3 dark:bg-slate-950">
+                  <p className="font-semibold text-mint">Manager</p>
+                  <p className="break-all">manager@example.com</p>
+                  <p>password123</p>
+                </div>
+                <div className="rounded bg-slate-100 p-3 dark:bg-slate-950">
+                  <p className="font-semibold text-mint">User</p>
+                  <p className="break-all">user@example.com</p>
+                  <p>password123</p>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
       </div>
