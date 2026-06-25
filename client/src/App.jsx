@@ -327,7 +327,7 @@ function TasksPage({ tasks, setTasks, user }) {
   }
 
   return (
-    <div className="grid gap-6 xl:grid-cols-[360px_1fr]">
+    <div className={user.role === "manager" ? "grid gap-6 xl:grid-cols-[360px_minmax(0,1fr)]" : "grid gap-6"}>
       {user.role === "manager" && (
         <section className="rounded-md border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
           <div className="mb-4 flex items-center justify-between"><h2 className="text-lg font-bold">{editingId ? "Edit task" : "Create task"}</h2>{editingId && <button title="Cancel edit" onClick={resetForm} className="grid h-9 w-9 place-items-center rounded-md border border-slate-200 dark:border-slate-700"><X size={17} /></button>}</div>
@@ -348,15 +348,15 @@ function TasksPage({ tasks, setTasks, user }) {
         </section>
       )}
 
-      <section className="min-w-0">
-        <div className="grid gap-4 lg:grid-cols-3">
+      <section className="min-w-0 w-full">
+        <div className="grid w-full gap-4 md:grid-cols-3">
           {statuses.map((status) => (
-            <div key={status} onDragOver={(e) => e.preventDefault()} onDrop={(e) => updateStatus(JSON.parse(e.dataTransfer.getData("application/json")), status).catch((err) => setError(err.message))} className="min-h-[420px] rounded-md border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-900">
+            <div key={status} onDragOver={(e) => e.preventDefault()} onDrop={(e) => updateStatus(JSON.parse(e.dataTransfer.getData("application/json")), status).catch((err) => setError(err.message))} className="min-h-[420px] min-w-0 rounded-md border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
               <div className="mb-3 flex items-center justify-between"><h3 className="font-bold">{formatStatus(status)}</h3><span className="rounded bg-slate-100 px-2 py-1 text-xs font-bold dark:bg-slate-800">{grouped[status].length}</span></div>
               <div className="space-y-3">
                 {grouped[status].map((task) => (
                   <article key={task.id} draggable onDragStart={(e) => e.dataTransfer.setData("application/json", JSON.stringify(task))} className="rounded-md border border-slate-200 bg-slate-50 p-4 shadow-sm dark:border-slate-700 dark:bg-slate-950">
-                    <div className="mb-3 flex items-start justify-between gap-2"><div><h4 className="font-bold">{task.title}</h4><p className="mt-1 line-clamp-3 text-sm text-slate-500 dark:text-slate-400">{task.description || "No description."}</p></div><span className={`rounded px-2 py-1 text-xs font-bold ${priorityClass(task.priority)}`}>{task.priority}</span></div>
+                    <div className="mb-3 flex flex-wrap items-start justify-between gap-2"><div className="min-w-0 flex-1"><h4 className="break-words font-bold">{task.title}</h4><p className="mt-1 line-clamp-3 break-words text-sm text-slate-500 dark:text-slate-400">{task.description || "No description."}</p></div><span className={`shrink-0 rounded px-2 py-1 text-xs font-bold ${priorityClass(task.priority)}`}>{task.priority}</span></div>
                     <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-slate-500 dark:text-slate-400"><span>{task.assignee?.name || "Unassigned"}</span><span>{task.dueDate || "No due date"}</span></div>
                     <div className="mt-4 flex items-center gap-2">
                       {status !== "completed" && <button title="Mark completed" onClick={() => updateStatus(task, "completed").catch((err) => setError(err.message))} className="grid h-9 w-9 place-items-center rounded-md bg-mint text-white"><Check size={17} /></button>}
