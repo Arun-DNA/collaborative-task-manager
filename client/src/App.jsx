@@ -198,7 +198,7 @@ function AuthPage() {
                 <div className="rounded bg-slate-100 p-3 dark:bg-slate-950">
                   <p className="font-semibold text-mint">Manager</p>
                   <p className="break-all">manager@example.com</p>
-                  <p>password123</p>
+                  <p>manager</p>
                 </div>
                 <div className="rounded bg-slate-100 p-3 dark:bg-slate-950">
                   <p className="font-semibold text-mint">User</p>
