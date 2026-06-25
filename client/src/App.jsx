@@ -192,7 +192,6 @@ function AuthPage() {
                 {busy ? "Working..." : mode === "login" ? "Log in" : "Sign up"}
               </button>
             </form>
-            <p className="mt-5 text-sm text-slate-500 dark:text-slate-400">Demo accounts: manager@example.com or user@example.com, password password123.</p>
           </div>
         </section>
       </div>
