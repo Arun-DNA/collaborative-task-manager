@@ -1,0 +1,16 @@
+{
+  "name": "collaborative-task-manager",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack collaborative task manager with JWT authentication, RBAC, task activity logs, realtime updates, and a React/Tailwind UI.",
+  "scripts": {
+    "dev": "concurrently \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "install:all": "npm install && npm install --prefix server && npm install --prefix client",
+    "start": "npm run start --prefix server",
+    "build": "npm run build --prefix client",
+    "lint": "npm run lint --prefix client"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
