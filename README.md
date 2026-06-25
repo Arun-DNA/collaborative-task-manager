@@ -99,13 +99,3 @@ Demo accounts after seeding:
 
 No AI feature is implemented in this application. AI was used only as a development assistant to generate and organize the code in this repository. The application does not call an AI model, store model prompts, or process user data with an AI service.
 
-## Demo Walkthrough Write-Up
-
-For a 5-minute demo, show:
-
-1. Signup/login and explain JWT session handling.
-2. Manager dashboard with assigned and created task lists.
-3. Manager task creation, assignment, editing, deletion, and drag-and-drop status change.
-4. User login showing restricted access and status-only task updates.
-5. Dark mode and realtime update behavior with two browser windows.
-6. Backend overview: RBAC middleware, Mongoose models, activity logs, and rate limiting.
